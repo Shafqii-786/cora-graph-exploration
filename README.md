@@ -1,13 +1,21 @@
 # Cora Graph Exploration
 
-Loads the Cora citation dataset using PyTorch Geometric and visualizes a sample subgraph using NetworkX and Matplotlib.
+This project loads the Cora citation dataset using PyTorch Geometric and checks how a GCN model performs when features are shifted.
 
-## Dataset Summary (from notebook output)
-- **Nodes:** 2,708
-- **Edges:** 10,556
-- **Features:** 1,433
-- **Classes:** 7
-- **Train / Val / Test split:** 140 / 500 / 1,000
+## Dataset
 
-## File Included
-- `Cora-gnn-shift.ipynb`: Dataset loading, inspection, and subgraph plotting code.
+Nodes: 2708
+Edges: 10556
+Features: 1433
+Classes: 7
+
+## What I Did
+
+Loaded Cora dataset
+Visualized the citation subgraph
+Trained a GCN model
+Tested it under Mild, Moderate and Strong feature shift
+
+## Results
+
+GCN works well on normal data, but accuracy drops when feature shift increases. This shows GNNs are sensitive to distribution shift.
