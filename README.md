@@ -1,25 +1,22 @@
-# Cora Graph Exploration
+# Cora Graph Exploration - GCN vs GraphSAGE vs MLP
 
-This project loads the Cora citation dataset using PyTorch Geometric and checks how a GCN model performs when features are shifted.
-
-## Dataset
-
-Nodes: 2708
-Edges: 10556
-Features: 1433
-Classes: 7
-
-## What I Did
-
-Loaded Cora dataset
-Visualized the citation subgraph
-Trained a GCN model
-Tested it under Mild, Moderate and Strong feature shift
+Classified research papers into 7 topics using citation graph.
 
 ## Results
 
-GCN works well on normal data, but accuracy drops when feature shift increases. This shows GNNs are sensitive to distribution shift.
+| Model | Test Accuracy |
+| MLP | 52.3% |
+| GraphSAGE | 75.9% |
+| GCN | 79.7% ± 0.7% |
 
-## Tools
+![Comparison](cora_comparison.png)
 
-Python, PyTorch, PyTorch Geometric, Matplotlib
+## Key Finding
+Using only paper words gives 52.3% accuracy. Adding citation graph improves accuracy to 79.7%. This proves citation connections are important.
+
+## Methodology
+- Dataset: Cora (2708 nodes, 5429 edges)
+- Validation-based model selection
+- Early stopping (patience=20)
+- 5 seeds experiment for GCN
+- Seed control for reproducibility
