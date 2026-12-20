@@ -25,6 +25,7 @@ GCN performs better than GraphSAGE on Cora because GCN uses full graph, while Gr
 - Early stopping (patience=20)
 - 5 seeds experiment for GCN: 79.7% ± 0.7%
 - Seed control for reproducibility
+- Seed: 42, Epochs: 200, Hidden Units: 16
 
 ## Limitations
 
