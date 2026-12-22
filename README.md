@@ -1,6 +1,6 @@
 # GNN Node Classification Under Feature Distribution Shift
 
-This project investigates how Graph Neural Networks perform for node classification when node features are affected by distribution shifts.
+Robustness of Graph Neural Networks to Node-Feature Distribution Shifts: A Comparative Study on Cora.
 
 ## Dataset
 - Dataset: Cora citation network
