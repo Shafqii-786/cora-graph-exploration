@@ -24,13 +24,15 @@ How does the performance of different GNNs change when test node features are pe
 - Levels: Baseline (0.0), Mild (0.1), Moderate (0.5), Strong (1.0)
 - Training: 200 epochs, Adam (lr=0.01), Hidden = 64, Dropout = 0.5
 
-## Results
+## Results (Mean over 5 seeds)
 
 | Model | Baseline | Mild | Moderate | Strong |
 |---|---|---|---|---|
-| GCN | 80.2% | 78.7% | 71.0% | 54.5% |
-| GraphSAGE | 81.4% | 81.5% | 69.6% | 50.3% |
-| GAT | 79.0% | 78.9% | 62.9% | 41.0% |
+| GCN | 80.1% ± 0.4% | 78.8% ± 0.4% | 70.1% ± 0.5% | 54.5% ± 0.8% |
+| GraphSAGE | 81.3% ± 0.5% | 80.2% ± 0.6% | 69.6% ± 0.7% | 51.9% ± 0.9% |
+| GAT | 79.3% ± 0.4% | 77.7% ± 0.5% | 62.4% ± 0.6% | 42.7% ± 0.8% |
+
+Finding: All models degrade under strong feature shift. GAT is most sensitive to noise.
 
 ![Accuracy vs Shift](accuracy_vs_shift.png)
 
