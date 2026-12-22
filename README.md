@@ -1,39 +1,54 @@
-# Cora Graph Exploration - GCN vs GraphSAGE vs MLP
+# GNN Node Classification Under Feature Distribution Shift
 
-Classified research papers into 7 topics using citation graph.
+This project investigates how Graph Neural Networks perform for node classification when node features are affected by distribution shifts.
+
+## Dataset
+- Dataset: Cora citation network
+- Nodes: 2,708
+- Edges: 10,556
+- Features per node: 1,433
+- Classes: 7
+
+## Research Question
+How does the performance of different GNNs change when test node features are perturbed by noise?
+
+## Models
+- Graph Convolutional Network (GCN)
+- GraphSAGE
+- Graph Attention Network (GAT)
+
+## Methodology
+- Models are trained on original training data only
+- Evaluated on original + perturbed test features
+- Perturbation: Gaussian noise added to test node features
+- Levels: Baseline (0.0), Mild (0.1), Moderate (0.5), Strong (1.0)
+- Training: 200 epochs, Adam (lr=0.01), Hidden = 64, Dropout = 0.5
 
 ## Results
 
-| Model | Test Accuracy |
-| --- | --- |
-| MLP | 52.3% |
-| GraphSAGE | 75.9% |
-| GCN | 79.7% ± 0.7% |
+| Model | Baseline | Mild | Moderate | Strong |
+|---|---|---|---|---|
+| GCN | 80.2% | 78.7% | 71.0% | 54.5% |
+| GraphSAGE | 81.4% | 81.5% | 69.6% | 50.3% |
+| GAT | 79.0% | 78.9% | 62.9% | 41.0% |
 
-![Comparison](cora_comparison.png)
+![Accuracy vs Shift](accuracy_vs_shift.png)
 
 ## Key Finding
-
-Using only paper words gives 52.3% accuracy. Adding citation graph improves accuracy to 79.7%. This proves citation connections are important.
-
-GCN performs better than GraphSAGE on Cora because GCN uses full graph, while GraphSAGE uses sampling.
-
-## Methodology
-
-- Dataset: Cora (2708 nodes, 5429 edges, 1433 features)
-- Validation-based model selection
-- Early stopping (patience=20)
-- 5 seeds experiment for GCN: 79.7% ± 0.7%
-- Seed control for reproducibility
-- Seed: 42, Epochs: 200, Hidden Units: 16
-
-## Limitations
-
-- Only tested on Cora dataset
-- GraphSAGE and MLP tested on single seed
-- No hyperparameter tuning
+All models degrade under strong feature shift. GraphSAGE is most robust under mild shift, while GAT is most sensitive to strong noise. This shows GNNs need more robust design for trustworthy AI.
 
 ## How to Run
-
-```bash
 pip install -r requirements.txt
+Open Cora-gnn-shift.ipynb and Run All
+
+## Technologies
+Python, PyTorch, PyTorch Geometric, NumPy, Pandas, Matplotlib, Scikit-learn
+
+## Limitations
+- Only tested on Cora dataset
+- Only node-feature shift tested, graph structure kept unchanged
+- Single seed results
+
+## Future Work
+- Investigate graph structural shifts
+- Explore graph incremental learning
