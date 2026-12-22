@@ -1,6 +1,6 @@
 # Robustness of Graph Neural Networks to Node-Feature Distribution Shifts: A Comparative Study on Cora
 
-This project investigates how Graph Neural Networks perform...
+This project investigates how Graph Neural Networks perform.
 
 ## Dataset
 - Dataset: Cora citation network
